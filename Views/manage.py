@@ -2,49 +2,58 @@ from tkinter import *
 from tkinter import messagebox
 from tkinter.ttk import Treeview
 from Views.Common.Fonts import *
+from Views.Vocab import *
+
 
 def back(principal, jan):
     principal.deiconify()
     jan.destroy()
 
-def try_create_collection(collection, tabela, name: str, language: str, category = ""):
-    if collection.create_collection(name, language, category):
+def try_create_collection(logic, tabela, name: str, language: str, category = ""):
+    if logic.create_collection(name, language, category):
         messagebox.showinfo("Succeso", "Coleção criada com sucesso!")
     else:
         messagebox.showerror("Erro", "Não foi possivel criar a coleção!")
 
-    refresh(tabela, collection)
+    refresh(tabela, logic)
 
-def try_update_collection(collection, selected, tabela, name: str, language: str, category = ""):
+def try_update_collection(logic, selected, tabela, name: str, language: str, category = ""):
     if len(selected) > 1:
         messagebox.showerror("Erro", "Não pode atualizar mais que uma coleção de uma vez!")
     else:
         value = tabela.item(selected[0])["values"]
         if messagebox.askyesno("Confirma",f"Tem acerteza que deseja atualizar {value[1]}?"):
-            if collection.update_collection(value[0], name, language, category):
+            if logic.update_collection(value[0], name, language, category):
                 messagebox.showinfo("Succeso", "Coleção atualizada com sucesso!")
             else:
                 messagebox.showerror("Erro", "Não foi possivel atualizar a coleção!")
 
-    refresh(tabela, collection)
+    refresh(tabela, logic)
 
-def confirm_delete(collection, tabela, selected):
+def confirm_delete(logic, tabela, selected):
     for i in selected:
         value = tabela.item(i)["values"]
         if messagebox.askyesno("Confirma",f"Tem acerteza que deseja apagar {value[1]}?"):
-            collection.delete_collection(int(value[0]))
+            logic.delete_collection(int(value[0]))
 
-    refresh(tabela, collection)
+    refresh(tabela, logic)
 
-def refresh(tabela, collection):
-    collections = collection.fetch_all_collections()
+def refresh(tabela, logic):
+    collections = logic.fetch_all_collections()
     tabela.delete(*tabela.get_children())
     if collections:
 
         for i in range(len(collections)):
             tabela.insert("", END, values=collections[i])
 
-def manage(principal, collection):
+def openVocab(jan,collection, selection):
+    t = len(selection)
+    if t > 1 or t < 0:
+            messagebox.showerror("Erro", "Selécione somente uma Coleção!")
+
+    vocab(jan, collection, id)
+
+def manage(principal, logic):
     
     principal.withdraw()
 
@@ -80,7 +89,6 @@ def manage(principal, collection):
     tabela.heading("lingua", text="Lingua")
     tabela.heading("categoria", text="Categoria")
 
-    tabela.column("collection_id")
     tabela.column("nome", anchor="center")
     tabela.column("lingua", anchor="center")
     tabela.column("categoria", anchor="center")
@@ -89,7 +97,7 @@ def manage(principal, collection):
     tabela.configure(yscrollcommand=scroll.set)
     scroll.grid(row=0, column=1, sticky="ns")
 
-    refresh(tabela, collection)
+    refresh(tabela, logic)
 
     #info
 
@@ -113,14 +121,17 @@ def manage(principal, collection):
 
     #inserir
 
-    btnAtualizar = Button(inserir, text="Atualizar", command=lambda: try_update_collection(collection,tabela.selection() ,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), font=Options)
-    btnAtualizar.grid(row = 1, column= 0)
-    
-    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(collection,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), width="5", font=Options)
-    btnCriar.grid(row = 1, column=1)
+    btnAbrir = Button(inserir, text="Abrir", command=lambda :openVocab(jan, logic, tabela.selection()), font=Options)
+    btnAbrir.grid(row = 1, column= 0)
 
-    btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(collection,tabela, tabela.selection()), font=Options)
-    btnApagar.grid(row=1, column=2)
+    btnAtualizar = Button(inserir, text="Atualizar", command=lambda: try_update_collection(logic,tabela.selection() ,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), font=Options)
+    btnAtualizar.grid(row = 1, column= 1)
+    
+    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(logic,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), width="5", font=Options)
+    btnCriar.grid(row = 1, column=2)
+
+    btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(logic,tabela, tabela.selection()), font=Options)
+    btnApagar.grid(row=1, column=3)
 
     #opcoes
 

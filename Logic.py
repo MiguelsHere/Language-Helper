@@ -1,6 +1,6 @@
 from mysql import connector
 
-class Collection:
+class Logic:
 
     con = None
     cursor = None
@@ -61,7 +61,18 @@ class Collection:
         return True
 
     #word
+    
+    def fetch_all_words_from_collection(self, id):
+        try:
+            stmt = """SELECT word_id, word, translation, last_try FROM collection WHERE collection_id = %s"""
 
+            self.cursor.execute(stmt, (id,))
+            cont = self.cursor.fetchall()
+        except Exception as e:
+            print(e)
+            return None
+        return cont
+    
     def add_vocab(self, word: str, translation: str, collection_id: int) -> bool:
         try:
             stmt = """INSERT INTO word(word,translation) 

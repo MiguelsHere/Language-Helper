@@ -1,6 +1,6 @@
 from tkinter import *
 from tkinter import messagebox
-from Collection import *
+from Logic import *
 from Views.Common import *
 from Views.Manage import *
 
@@ -11,9 +11,9 @@ jan.geometry('640x360')
 jan.title("Language Helper")
 jan.iconbitmap("Views/Common/icon.ico")
 
-collection = Collection()
+Logic = Logic()
 
-if collection.con is None:
+if Logic.con is None:
     messagebox.showerror("Erro", "Houve um erro na conexão à base de dados!")
     jan.destroy()
 
@@ -29,7 +29,7 @@ btnPraticar.pack()
 btnTeste = Button(f1, text="Começar Teste",font=Options)
 btnTeste.pack()
 
-btnGerir = Button(f1, text="Gerir Coleções",command=lambda :manage(jan, collection),font=Options)
+btnGerir = Button(f1, text="Gerir Coleções",command=lambda :manage(jan, Logic),font=Options)
 btnGerir.pack()
 
 btnSair = Button(f1, text="Sair", command=jan.destroy, bg="red",font=Options)
