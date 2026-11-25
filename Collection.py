@@ -12,9 +12,11 @@ class Collection:
         except Exception as e:
             print(e)
 
+    #collection
+
     def fetch_all_collections(self):
         try:
-            stmt = "SELECT collection_id, collection_name, language, category FROM collection"
+            stmt = """SELECT collection_id, collection_name, language, category FROM collection"""
 
             self.cursor.execute(stmt)
             cont = self.cursor.fetchall()
@@ -23,10 +25,10 @@ class Collection:
             return None
         return cont
     
-    def create_collection(self, name, language, category) -> bool:
+    def create_collection(self, name:str, language:str, category:str) -> bool:
         try:
-            stmt = ("INSERT INTO collection(collection_name,language,category)"
-                    " VALUES (%s,%s,%s)")
+            stmt = """INSERT INTO collection(collection_name,language,category) 
+                    VALUES (%s,%s,%s)"""
 
             self.cursor.execute(stmt, (name, language, category))
             self.con.commit()
@@ -37,7 +39,7 @@ class Collection:
     
     def delete_collection(self, collection_id: int) -> bool:
         try:
-            stmt = "DELETE FROM collection WHERE collection_id = %s"
+            stmt = """DELETE FROM collection WHERE collection_id = %s"""
             
             self.cursor.execute(stmt, (collection_id,))
             self.con.commit()
@@ -46,10 +48,24 @@ class Collection:
             return False
         return True
 
+    def update_collection(self, collection_id: int, name:str, language:str, category:str):
+        try:
+            stmt = """UPDATE collection SET collection_name = %s, language = %s, category= %s  
+                    WHERE collection_id = %s"""
+
+            self.cursor.execute(stmt, (name,language,category,collection_id))
+            self.con.commit()
+        except Exception as e:
+            print(e)
+            return False
+        return True
+
+    #word
+
     def add_vocab(self, word: str, translation: str, collection_id: int) -> bool:
         try:
-            stmt = ("INSERT INTO word(word,translation)"
-                    " VALUES (%s,%s) WHERE collection_id = %s")
+            stmt = """INSERT INTO word(word,translation) 
+                    VALUES (%s,%s) WHERE collection_id = %s"""
 
             self.cursor.execute(stmt, (word, translation, collection_id))
             self.con.commit()
