@@ -46,26 +46,14 @@ class Collection:
             return False
         return True
 
-
-
     def add_vocab(self, word: str, translation: str, collection_id: int) -> bool:
         try:
             stmt = ("INSERT INTO word(word,translation)"
                     " VALUES (%s,%s) WHERE collection_id = %s")
 
             self.cursor.execute(stmt, (word, translation, collection_id))
+            self.con.commit()
         except Exception as e:
             print(e)
             return False
         return True
-
-    def fetch_collection(self, collection_id: int):
-        try:
-            stmt = ("SELECT collection_name, language, category FROM collection"
-                    " WHERE collection_id = %s")
-
-            cont = self.cursor.execute(stmt, collection_id)
-        except Exception as e:
-            print(e)
-            return None
-        return cont

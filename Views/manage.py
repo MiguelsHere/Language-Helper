@@ -1,50 +1,42 @@
 from tkinter import *
 from tkinter import messagebox
+from tkinter.ttk import Treeview
 from Views.Common.Fonts import *
 
 def back(principal, jan):
     principal.deiconify()
     jan.destroy()
 
-def try_fetch_all_collection(collection):
-    cont = collection.fetch_all_collections()
-    if not cont:
-        messagebox.showinfo("Info", "Não há coleções!")
-    return cont
-
-def try_create_collection(collection, name: str, language: str, category = ""):
+def try_create_collection(collection, tabela, name: str, language: str, category = ""):
     if collection.create_collection(name, language, category):
         messagebox.showinfo("Succeso", "Coleção criada com sucesso!")
     else:
         messagebox.showerror("Erro", "Não foi possivel criar a coleção!")
+    refresh(tabela, collection)
 
-def try_delete_collection(collection, id: str, collections):
-    try:
-        idnum = int(id)
+def confirm_delete(collection, tabela, selected):
+    for i in selected:
+        value = tabela.item(i)["values"]
+        print(i)
+        if messagebox.askyesno("Confirma",f"Tem acerteza que deseja apagar {value[1]}?"):
+            collection.delete_collection(int(value[0]))
+    refresh(tabela, collection)
 
-        nome = ""
+def refresh(tabela, collection):
+    collections = collection.fetch_all_collections()
+    tabela.delete(*tabela.get_children())
+    if collections:
 
-        for x in collections:
-            if x[0] == idnum:
-                nome = x[1]
-    
-        if nome == "":
-            messagebox.showerror("Erro",f"{id} não é um id válido!")
-        else:
-            if messagebox.askyesno("Confirma",f"Tem acerteza que deseja apagar {nome}?"):
-                collection.delete_collection(id)
-    except Exception as e:
-        print(e)
-        messagebox.showerror("Erro",f"{id} não é um id válido!")
-    
-        
+        for i in range(len(collections)):
+            tabela.insert("", END, values=collections[i])
+
 def manage(principal, collection):
     
     principal.withdraw()
 
     jan = Toplevel()
     
-    jan.geometry('800x360')
+    jan.geometry('1600x1000')
     jan.title("Language Helper: Gerir Coleções")
     jan.iconbitmap("Views/Common/icon.ico")
 
@@ -61,27 +53,18 @@ def manage(principal, collection):
     opcoes.pack()
 
     #info
-    collections = try_fetch_all_collection(collection)
-    if collections:
-        lbId = Label(info, text="Id")
-        lbId.grid(row=0, column=0)
+    
+    tabela = Treeview(info, columns=("collection_id","nome", "lingua", "categoria"), show="headings")
+    tabela.configure(displaycolumns=("nome", "lingua","categoria"))
+    tabela.pack()
 
-        lbNome = Label(info, text="Nome")
-        lbNome.grid(row=0, column=1)
+    tabela.heading("collection_id", text="Id")
+    tabela.heading("nome", text="Nome")
+    tabela.heading("lingua", text="Lingua")
+    tabela.heading("categoria", text="Categoria")
 
-        lbLing = Label(info, text="Lingua")
-        lbLing.grid(row=0, column=2)
-
-        lbCat = Label(info, text="Categoria")
-        lbCat.grid(row=0, column=3)
-
-        for i in range(len(collections)):
-            for j in range(4):
-                e = Entry(info, justify=CENTER)
-                e.grid(row=i+1, column=j)
-                e.insert(END, collections[i][j])
-                e.config(state=DISABLED)
-
+    refresh(tabela, collection)
+            
     #inserir
     LabelNome = Label(inserir, text="Nome:")
     LabelNome.grid(row=3, column=0)
@@ -99,19 +82,17 @@ def manage(principal, collection):
     LabelCategoria.grid(row=3, column=4)
 
     EntryCategoria = Entry(inserir)
-    EntryCategoria.grid(row = 3 , column=5)
+    EntryCategoria.grid(row = 3 , column=5)    
+    
+    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(collection, tabela, EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), width="5")
+    btnCriar.grid(row = 3, column=6)
 
     #opcoes
-    btnCriar = Button(opcoes, text="Criar", command=lambda: try_create_collection(collection, EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()))
-    btnCriar.grid(row = 0, column=0)
 
-    btnApagar = Button(opcoes, text="Apagar", bg="red", command=lambda: try_delete_collection(collection, idparaApagar.get(), collections))
-    btnApagar.grid(row=0, column=1)
-
-    idparaApagar = Entry(opcoes, width="5", justify="center")
-    idparaApagar.grid(row=0,column=2)
+    btnApagar = Button(opcoes, text="Apagar", bg="red", command=lambda: confirm_delete(collection,tabela, tabela.selection()))
+    btnApagar.grid(row=0, column=0)
 
     btnVoltar = Button(opcoes, text="Voltar", command=lambda :back(principal, jan))
-    btnVoltar.grid(row = 0, column=3)
+    btnVoltar.grid(row = 0, column=1)
 
     jan.mainloop()
