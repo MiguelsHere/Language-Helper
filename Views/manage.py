@@ -80,6 +80,11 @@ def manage(principal, collection):
     tabela.heading("lingua", text="Lingua")
     tabela.heading("categoria", text="Categoria")
 
+    tabela.column("collection_id")
+    tabela.column("nome", anchor="center")
+    tabela.column("lingua", anchor="center")
+    tabela.column("categoria", anchor="center")
+
     scroll = Scrollbar(tabelaf, orient="vertical", command=tabela.yview)
     tabela.configure(yscrollcommand=scroll.set)
     scroll.grid(row=0, column=1, sticky="ns")
@@ -88,38 +93,38 @@ def manage(principal, collection):
 
     #info
 
-    LabelNome = Label(info, text="Nome:")
+    LabelNome = Label(info, text="Nome:", font=Options)
     LabelNome.grid(row=0, column=0)
 
-    EntryNome = Entry(info)
+    EntryNome = Entry(info, font=User)
     EntryNome.grid(row = 0, column=1)
 
-    LabelLingua = Label(info, text="Lingua:")
+    LabelLingua = Label(info, text="Lingua:", font=Options)
     LabelLingua.grid(row=0, column=2)
 
-    EntryLingua = Entry(info)
+    EntryLingua = Entry(info, font=User)
     EntryLingua.grid(row = 0, column=3)
 
-    LabelCategoria = Label(info, text="Categoria:")
+    LabelCategoria = Label(info, text="Categoria:", font=Options)
     LabelCategoria.grid(row=0, column=4)
 
-    EntryCategoria = Entry(info)
+    EntryCategoria = Entry(info, font=User)
     EntryCategoria.grid(row = 0 , column=5)   
 
     #inserir
 
-    btnAtualizar = Button(inserir, text="Atualizar", command=lambda: try_update_collection(collection,tabela.selection() ,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()))
+    btnAtualizar = Button(inserir, text="Atualizar", command=lambda: try_update_collection(collection,tabela.selection() ,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), font=Options)
     btnAtualizar.grid(row = 1, column= 0)
     
-    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(collection,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), width="5")
+    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(collection,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), width="5", font=Options)
     btnCriar.grid(row = 1, column=1)
 
-    btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(collection,tabela, tabela.selection()))
+    btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(collection,tabela, tabela.selection()), font=Options)
     btnApagar.grid(row=1, column=2)
 
     #opcoes
 
-    btnVoltar = Button(opcoes, text="Voltar", command=lambda :back(principal, jan))
+    btnVoltar = Button(opcoes, text="Voltar", command=lambda :back(principal, jan), font=Options)
     btnVoltar.grid(row = 0, column=1)
 
     jan.mainloop()
