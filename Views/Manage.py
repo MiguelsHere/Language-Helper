@@ -10,16 +10,22 @@ def back(principal, jan):
     jan.destroy()
 
 def try_create_collection(logic, tabela, name: str, language: str, category = ""):
-    if logic.create_collection(name, language, category):
-        messagebox.showinfo("Succeso", "Coleção criada com sucesso!")
+    if len(name.strip()) == 0 or len(language.strip() == 0):
+        messagebox.showerror("Erro","Campos Nome e Lingua não podem estár vazios!")
     else:
-        messagebox.showerror("Erro", "Não foi possivel criar a coleção!")
+        if logic.create_collection(name, language, category):
+            messagebox.showinfo("Succeso", "Coleção criada com sucesso!")
+        else:
+            messagebox.showerror("Erro", "Não foi possivel criar a coleção!")
 
     refresh(tabela, logic)
 
 def try_update_collection(logic, selected, tabela, name: str, language: str, category = ""):
-    if len(selected) > 1:
+    t = len(selected)
+    if t > 1:
         messagebox.showerror("Erro", "Não pode atualizar mais que uma coleção de uma vez!")
+    elif t < 1:
+        messagebox.showerror("Erro", "Selecione uma coleção!")
     else:
         value = tabela.item(selected[0])["values"]
         if messagebox.askyesno("Confirma",f"Tem acerteza que deseja atualizar {value[1]}?"):
@@ -31,6 +37,8 @@ def try_update_collection(logic, selected, tabela, name: str, language: str, cat
     refresh(tabela, logic)
 
 def confirm_delete(logic, tabela, selected):
+    if len(selected) < 1:
+        messagebox.showerror("Erro", "Selecione uma coleção!")
     for i in selected:
         value = tabela.item(i)["values"]
         if messagebox.askyesno("Confirma",f"Tem acerteza que deseja apagar {value[1]}?"):
@@ -48,10 +56,10 @@ def refresh(tabela, logic):
 
 def openVocab(jan,collection, selection):
     t = len(selection)
-    if t > 1 or t < 0:
+    if t > 1 or t < 1:
             messagebox.showerror("Erro", "Selécione somente uma Coleção!")
-
-    vocab(jan, collection, id)
+    else:
+        vocab(jan, collection, id)
 
 def manage(principal, logic):
     

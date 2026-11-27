@@ -9,7 +9,7 @@ CREATE TABLE `word` (
   `word_id` bigint PRIMARY KEY AUTO_INCREMENT,
   `word` varchar(100) NOT NULL,
   `translation` Text NOT NULL,
-  `last_try` enum('Sei','N Sei','N Feito') DEFAULT 'N Feito'
+  `last_try` enum('Sei','N Sei','N Feito') DEFAULT 'N Feito',
   `collection_id` bigint NOT NULL,
   FOREIGN KEY (`collection_id`) REFERENCES `collection`(`collection_id`) ON DELETE CASCADE
 );
