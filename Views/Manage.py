@@ -10,7 +10,9 @@ def back(principal, jan):
     jan.destroy()
 
 def try_create_collection(logic, tabela, name: str, language: str, category = ""):
-    if len(name.strip()) == 0 or len(language.strip() == 0):
+    sname = name.strip()
+    slanguage = language.strip()
+    if len(sname) == 0 or len(slanguage)== 0:
         messagebox.showerror("Erro","Campos Nome e Lingua não podem estár vazios!")
     else:
         if logic.create_collection(name, language, category):
@@ -54,12 +56,13 @@ def refresh(tabela, logic):
         for i in range(len(collections)):
             tabela.insert("", END, values=collections[i])
 
-def openVocab(jan,collection, selection):
-    t = len(selection)
+def openVocab(jan,logic,tabela, selected):
+    t = len(selected)
     if t > 1 or t < 1:
             messagebox.showerror("Erro", "Selécione somente uma Coleção!")
     else:
-        vocab(jan, collection, id)
+        value = tabela.item(selected[0])["values"]
+        vocab(jan, logic, value[0],value[1])
 
 def manage(principal, logic):
     
@@ -129,13 +132,13 @@ def manage(principal, logic):
 
     #inserir
 
-    btnAbrir = Button(inserir, text="Abrir", command=lambda :openVocab(jan, logic, tabela.selection()), font=Options)
+    btnAbrir = Button(inserir, text="Abrir", command=lambda :openVocab(jan, logic,tabela, tabela.selection()), font=Options)
     btnAbrir.grid(row = 1, column= 0)
 
     btnAtualizar = Button(inserir, text="Atualizar", command=lambda: try_update_collection(logic,tabela.selection() ,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), font=Options)
     btnAtualizar.grid(row = 1, column= 1)
     
-    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(logic,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), width="5", font=Options)
+    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(logic,tabela,EntryNome.get(), EntryLingua.get(), EntryCategoria.get().upper()), width="5", font=Options)
     btnCriar.grid(row = 1, column=2)
 
     btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(logic,tabela, tabela.selection()), font=Options)

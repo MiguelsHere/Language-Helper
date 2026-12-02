@@ -9,9 +9,21 @@ def back(principal, jan):
     principal.deiconify()
     jan.destroy()
 
+def try_insert_word(logic, tabela, word:str, translation:str, collection_id:int):
+    sword = word.strip()
+    stranslation = translation.strip()
+    if len(sword) == 0 or len(stranslation) == 0:
+        messagebox.showerror("Erro","Campos Palavra e/ou Tradução não podem estár vazios!")
+    else:
+        if logic.add_vocab(sword, stranslation, collection_id):
+            messagebox.showinfo("Succeso", "Palavra inserida com sucesso!")
+        else:
+            messagebox.showerror("Erro", "Não foi possivel inserir a palavra!")
 
-def refresh(tabela, logic, id):
-    words = logic.fetch_all_words_from_collection(id)
+    refresh(tabela, logic, collection_id)
+
+def refresh(tabela, logic, collection_id: int):
+    words = logic.fetch_all_words(collection_id)
     tabela.delete(*tabela.get_children())
     if words:
 
@@ -26,7 +38,7 @@ def confirm_delete(logic, tabela, selected):
 
     refresh(tabela, logic)
 
-def vocab(principal, logic, id):
+def vocab(principal, logic, collection_id:int, nome):
     
     principal.withdraw()
 
@@ -36,7 +48,7 @@ def vocab(principal, logic, id):
     jan.title("Language Helper: Gerir Vocabulário")
     jan.iconbitmap("Views/Common/icon.ico")
 
-    titulo = Label(jan, text="Vocabulário", font=Title, pady='10', width="100", bg="darkblue", fg="white")
+    titulo = Label(jan, text=f"Vocabulário ({nome})", font=Title, pady='10', width="100", bg="darkblue", fg="white")
     titulo.pack()
 
     tabelaf= Frame(jan, pady='15')
@@ -58,7 +70,7 @@ def vocab(principal, logic, id):
     tabela.grid(row=0,column=0)
 
     tabela.heading("word_id", text="Id")
-    tabela.heading("word", text="Nome")
+    tabela.heading("word", text="Palavra")
     tabela.heading("translation", text="Tradução")
     tabela.heading("last_try", text="Última Tentativa")
 
@@ -70,7 +82,7 @@ def vocab(principal, logic, id):
     tabela.configure(yscrollcommand=scroll.set)
     scroll.grid(row=0, column=1, sticky="ns")
 
-    refresh(tabela, logic, id)
+    refresh(tabela, logic, collection_id)
 
     #info
 
@@ -91,10 +103,10 @@ def vocab(principal, logic, id):
     btnAtualizar = Button(inserir, text="Atualizar", command=lambda: print("ATUA") ,font=Options)
     btnAtualizar.grid(row = 1, column= 0)
     
-    btnCriar = Button(inserir, text="Criar", width="5", command=lambda: print("CRI") ,font=Options)
+    btnCriar = Button(inserir, text="Criar", width="5", command=lambda: try_insert_word(logic, tabela, EntryPalavra.get(),EntryTraducao.get(),collection_id) ,font=Options)
     btnCriar.grid(row = 1, column=1)
 
-    btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(logic,tabela, tabela.selection()), font=Options)
+    btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(logic,tabela, tabela.selection(),collection_id), font=Options)
     btnApagar.grid(row=1, column=2)
 
     #opcoes

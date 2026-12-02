@@ -62,25 +62,28 @@ class Logic:
 
     #word
     
-    def fetch_all_words_from_collection(self, id):
+    def fetch_all_words(self, collection_id: int):
         try:
-            stmt = """SELECT word_id, word, translation, last_try FROM collection WHERE collection_id = %s"""
+            stmt = """SELECT word_id, word, translation, last_try FROM word WHERE collection_id = %s"""
 
-            self.cursor.execute(stmt, (id,))
+            self.cursor.execute(stmt, (collection_id,))
             cont = self.cursor.fetchall()
         except Exception as e:
+            print("fetch")
+            print(collection_id)
             print(e)
             return None
         return cont
     
     def add_vocab(self, word: str, translation: str, collection_id: int) -> bool:
         try:
-            stmt = """INSERT INTO word(word,translation) 
-                    VALUES (%s,%s) WHERE collection_id = %s"""
+            stmt = """INSERT INTO word(word,translation, collection_id) 
+                    VALUES (%s,%s,%s)"""
 
             self.cursor.execute(stmt, (word, translation, collection_id))
             self.con.commit()
         except Exception as e:
+            print("vocab")
             print(e)
             return False
         return True
