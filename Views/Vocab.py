@@ -32,14 +32,14 @@ def vocab(principal, logic, id):
 
     jan = Toplevel()
     
-    jan.geometry('800x500')
+    jan.geometry('800x550')
     jan.title("Language Helper: Gerir Vocabulário")
     jan.iconbitmap("Views/Common/icon.ico")
 
-    titulo = Label(jan, text="Vocabulário", font=Title, pady='10')
+    titulo = Label(jan, text="Vocabulário", font=Title, pady='10', width="100", bg="darkblue", fg="white")
     titulo.pack()
 
-    tabelaf= Frame(jan)
+    tabelaf= Frame(jan, pady='15')
     tabelaf.pack()
 
     info = Frame (jan, pady='50')
@@ -59,8 +59,8 @@ def vocab(principal, logic, id):
 
     tabela.heading("word_id", text="Id")
     tabela.heading("word", text="Nome")
-    tabela.heading("translation", text="Lingua")
-    tabela.heading("last_try", text="Categoria")
+    tabela.heading("translation", text="Tradução")
+    tabela.heading("last_try", text="Última Tentativa")
 
     tabela.column("word", anchor="center")
     tabela.column("translation", anchor="center")
@@ -80,7 +80,7 @@ def vocab(principal, logic, id):
     EntryPalavra = Entry(info, font=User)
     EntryPalavra.grid(row = 0, column=1)
 
-    LabelTraducao = Label(info, text="Lingua:", font=Options)
+    LabelTraducao = Label(info, text="Tradução:", font=Options)
     LabelTraducao.grid(row=0, column=2)
 
     EntryTraducao = Entry(info, font=User)

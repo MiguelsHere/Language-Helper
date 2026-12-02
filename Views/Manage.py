@@ -67,14 +67,14 @@ def manage(principal, logic):
 
     jan = Toplevel()
     
-    jan.geometry('800x500')
+    jan.geometry('800x550')
     jan.title("Language Helper: Gerir Coleções")
     jan.iconbitmap("Views/Common/icon.ico")
 
-    titulo = Label(jan, text="Gerir Coleções", font=Title, pady='10')
+    titulo = Label(jan, text="Gerir Coleções", font=Title, pady='10', width="100", bg="darkblue", fg="white")
     titulo.pack()
 
-    tabelaf= Frame(jan)
+    tabelaf= Frame(jan, pady='15')
     tabelaf.pack()
 
     info = Frame (jan, pady='50')

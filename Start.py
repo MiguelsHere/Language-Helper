@@ -17,7 +17,7 @@ if Logic.con is None:
     messagebox.showerror("Erro", "Houve um erro na conexão à base de dados!")
     jan.destroy()
 
-titulo = Label(jan, text="Language Helper", font=Title, pady='10')
+titulo = Label(jan, text="Language Helper", font=Title, pady='10', width="100", bg="darkblue", fg="white")
 titulo.pack()
 
 f1 = Frame(jan, pady='50')
