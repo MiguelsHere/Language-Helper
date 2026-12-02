@@ -26,10 +26,7 @@ f1.pack()
 btnPraticar = Button(f1, text="Praticar", font=Options)
 btnPraticar.pack()
 
-btnTeste = Button(f1, text="Começar Teste",font=Options)
-btnTeste.pack()
-
-btnGerir = Button(f1, text="Gerir Coleções",command=lambda :manage(jan, Logic),font=Options)
+btnGerir = Button(f1, text="Coleções",command=lambda :manage(jan, Logic),font=Options)
 btnGerir.pack()
 
 btnSair = Button(f1, text="Sair", command=jan.destroy, bg="red",font=Options)
