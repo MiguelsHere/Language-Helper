@@ -10,12 +10,10 @@ def back(principal, jan):
     jan.destroy()
 
 def try_insert_word(logic, tabela, word:str, translation:str, collection_id:int):
-    sword = word.strip()
-    stranslation = translation.strip()
-    if len(sword) == 0 or len(stranslation) == 0:
+    if len(word) == 0 or len(translation) == 0:
         messagebox.showerror("Erro","Campos Palavra e/ou Tradução não podem estár vazios!")
     else:
-        if logic.add_vocab(sword, stranslation, collection_id):
+        if logic.add_vocab(word, translation, collection_id):
             messagebox.showinfo("Succeso", "Palavra inserida com sucesso!")
         else:
             messagebox.showerror("Erro", "Não foi possivel inserir a palavra!")
@@ -30,13 +28,35 @@ def refresh(tabela, logic, collection_id: int):
         for i in range(len(words)):
             tabela.insert("", END, values=words[i])
 
-def confirm_delete(logic, tabela, selected):
+def try_update_word(logic, selected, tabela, word:str, translation:str, collection_id:int):
+    t = len(selected)
+    if t > 1:
+        messagebox.showerror("Erro", "Não pode atualizar mais que uma coleção de uma vez!")
+    elif t < 1:
+        messagebox.showerror("Erro", "Selecione uma palavra!")
+    else:
+        if len(word) == 0 or len(translation) == 0:
+            messagebox.showerror("Erro","Campos Palavra e/ou Tradução não podem estár vazios!")
+        else:
+            value = tabela.item(selected[0])["values"]
+            if messagebox.askyesno("Confirma",f"Tem acerteza que deseja atualizar {value[1]}?"):
+                if logic.update_word(value[0], word, translation):
+                    messagebox.showinfo("Succeso", "Palavra atualizada com sucesso!")
+                else:
+                    messagebox.showerror("Erro", "Não foi possivel atualizar a palavra!")
+
+    refresh(tabela,logic, collection_id)
+
+
+def confirm_delete(logic, tabela, selected, collection_id):
+    if len(selected) < 1:
+            messagebox.showerror("Erro", "Selecione uma palavra!")
     for i in selected:
         value = tabela.item(i)["values"]
         if messagebox.askyesno("Confirma",f"Tem acerteza que deseja apagar {value[1]}?"):
-            logic.delete_collection(int(value[0]))
+            logic.delete_word(int(value[0]))
 
-    refresh(tabela, logic)
+    refresh(tabela, logic, collection_id)
 
 def vocab(principal, logic, collection_id:int, nome):
     
@@ -100,12 +120,12 @@ def vocab(principal, logic, collection_id:int, nome):
 
     #inserir
 
-    btnAtualizar = Button(inserir, text="Atualizar", command=lambda: print("ATUA") ,font=Options)
-    btnAtualizar.grid(row = 1, column= 0)
-    
-    btnCriar = Button(inserir, text="Criar", width="5", command=lambda: try_insert_word(logic, tabela, EntryPalavra.get(),EntryTraducao.get(),collection_id) ,font=Options)
+    btnCriar = Button(inserir, text="Criar", width="5", command=lambda: try_insert_word(logic, tabela, EntryPalavra.get().strip(),EntryTraducao.get().strip(),collection_id) ,font=Options)
     btnCriar.grid(row = 1, column=1)
 
+    btnAtualizar = Button(inserir, text="Atualizar", command=lambda: try_update_word(logic,tabela.selection(), tabela  ,EntryPalavra.get().strip(), EntryTraducao.get().strip(), collection_id) ,font=Options)
+    btnAtualizar.grid(row = 1, column= 0)
+    
     btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(logic,tabela, tabela.selection(),collection_id), font=Options)
     btnApagar.grid(row=1, column=2)
 

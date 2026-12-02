@@ -69,8 +69,6 @@ class Logic:
             self.cursor.execute(stmt, (collection_id,))
             cont = self.cursor.fetchall()
         except Exception as e:
-            print("fetch")
-            print(collection_id)
             print(e)
             return None
         return cont
@@ -83,7 +81,42 @@ class Logic:
             self.cursor.execute(stmt, (word, translation, collection_id))
             self.con.commit()
         except Exception as e:
-            print("vocab")
             print(e)
             return False
         return True
+
+    def delete_word(self, word_id: int) -> bool:
+        try:
+            stmt = """DELETE FROM word WHERE word_id = %s"""
+            
+            self.cursor.execute(stmt, (word_id,))
+            self.con.commit()
+        except Exception as e:
+            print(e)
+            return False
+        return True
+
+    def update_word(self, word_id: int, word:str, translation:str):
+        try:
+            stmt = """UPDATE word SET word = %s, translation = %s
+                    WHERE word_id = %s"""
+
+            self.cursor.execute(stmt, (word,translation,word_id))
+            self.con.commit()
+        except Exception as e:
+            print(e)
+            return False
+        return True
+
+    def update_attempt(self, word_id:str, attempt:str):
+        try:
+            stmt = """UPDATE word SET last_try = %s
+                    WHERE word_id = %s"""
+
+            self.cursor.execute(stmt, (attempt,word_id))
+            self.con.commit()
+        except Exception as e:
+            print(e)
+            return False
+        return True
+

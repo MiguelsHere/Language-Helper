@@ -10,12 +10,11 @@ def back(principal, jan):
     jan.destroy()
 
 def try_create_collection(logic, tabela, name: str, language: str, category = ""):
-    sname = name.strip()
-    slanguage = language.strip()
-    if len(sname) == 0 or len(slanguage)== 0:
-        messagebox.showerror("Erro","Campos Nome e Lingua não podem estár vazios!")
+    if len(name) == 0 or len(language)== 0:
+        messagebox.showerror("Erro","Campos Nome e/ou Lingua não podem estár vazios!")
     else:
         if logic.create_collection(name, language, category):
+
             messagebox.showinfo("Succeso", "Coleção criada com sucesso!")
         else:
             messagebox.showerror("Erro", "Não foi possivel criar a coleção!")
@@ -29,12 +28,15 @@ def try_update_collection(logic, selected, tabela, name: str, language: str, cat
     elif t < 1:
         messagebox.showerror("Erro", "Selecione uma coleção!")
     else:
-        value = tabela.item(selected[0])["values"]
-        if messagebox.askyesno("Confirma",f"Tem acerteza que deseja atualizar {value[1]}?"):
-            if logic.update_collection(value[0], name, language, category):
-                messagebox.showinfo("Succeso", "Coleção atualizada com sucesso!")
-            else:
-                messagebox.showerror("Erro", "Não foi possivel atualizar a coleção!")
+        if len(name) == 0 or len(language)== 0:
+            messagebox.showerror("Erro","Campos Nome e Lingua não podem estár vazios!")
+        else:
+            value = tabela.item(selected[0])["values"]
+            if messagebox.askyesno("Confirma",f"Tem acerteza que deseja atualizar {value[1]}?"):
+                if logic.update_collection(value[0],name, language, category):
+                    messagebox.showinfo("Succeso", "Coleção atualizada com sucesso!")
+                else:
+                    messagebox.showerror("Erro", "Não foi possivel atualizar a coleção!")
 
     refresh(tabela, logic)
 
@@ -135,11 +137,11 @@ def manage(principal, logic):
     btnAbrir = Button(inserir, text="Abrir", command=lambda :openVocab(jan, logic,tabela, tabela.selection()), font=Options)
     btnAbrir.grid(row = 1, column= 0)
 
-    btnAtualizar = Button(inserir, text="Atualizar", command=lambda: try_update_collection(logic,tabela.selection() ,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper().strip()), font=Options)
-    btnAtualizar.grid(row = 1, column= 1)
-    
-    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(logic,tabela,EntryNome.get(), EntryLingua.get(), EntryCategoria.get().upper()), width="5", font=Options)
+    btnCriar = Button(inserir, text="Criar", command=lambda: try_create_collection(logic,tabela,EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper()), width="5", font=Options)
     btnCriar.grid(row = 1, column=2)
+
+    btnAtualizar = Button(inserir, text="Atualizar", command=lambda: try_update_collection(logic,tabela.selection(),tabela, EntryNome.get().strip(), EntryLingua.get().strip(), EntryCategoria.get().upper()), font=Options)
+    btnAtualizar.grid(row = 1, column= 1)
 
     btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(logic,tabela, tabela.selection()), font=Options)
     btnApagar.grid(row=1, column=3)
