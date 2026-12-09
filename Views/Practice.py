@@ -12,12 +12,27 @@ def getWords(principal, jan,logic, collection_id:int):
         messagebox.showerror("Erro","Esta coleção não tem palavras!")
         back(principal, jan)
 
-def next_word(word, logic,attempt:str, amostrar, traducao, sei, nsei):
+def next_word(words, logic,attempt:str, amostrar, traducao, sei, nsei, principal, jan, palavra):
     global i
+    
+    word = words[i]
     logic.update_attempt(word[0],attempt)
     show(amostrar, traducao, sei, nsei, False)
+
     i += 1
+
+    if i >= len(words):
+        messagebox.showinfo("Concluido","Esta coleção foi concluida!")
+        back(principal, jan)
+        
+    word = words[i]
+
+    palavra.configure(text=word[1])
+    traducao.configure(text=word[2])
+
     print(f"i = {i}")
+    
+    
 
 def show(amostrar, traducao, sei, nsei, show:bool):
     if show:
@@ -30,8 +45,6 @@ def show(amostrar, traducao, sei, nsei, show:bool):
         traducao.pack_forget()
         sei.grid_forget()
         nsei.grid_forget()
-        print("UGA")
-
 
 def practice(principal, logic, collection_id:int, nome):
     
@@ -58,7 +71,7 @@ def practice(principal, logic, collection_id:int, nome):
     palavras = getWords(principal, jan, logic, collection_id)
 
     palavra = palavras[i]
-    print(palavra)
+    print(palavras)
 
     #tentativa
 
@@ -72,9 +85,9 @@ def practice(principal, logic, collection_id:int, nome):
     btnAmostar = Button(tentativa, text="Amostrar", font=Options, command=lambda: show(btnAmostar, lbtraducao, btnSEI, btnNSEI, True))
     btnAmostar.pack()
 
-    btnSEI = Button(opcoes, text="Sei", width="5", font=Options, command=lambda: next_word(palavra,logic,"Sei", btnAmostar, lbtraducao, btnSEI, btnNSEI))
+    btnSEI = Button(opcoes, text="Sei", width="5", font=Options, command=lambda: next_word(palavras,logic,"Sei", btnAmostar, lbtraducao, btnSEI, btnNSEI, principal, jan, lbpalavra))
 
-    btnNSEI = Button(opcoes, text="Não Sei", width="5", font=Options, command=lambda: next_word(palavra,logic,"N Sei", btnAmostar, lbtraducao, btnSEI, btnNSEI))
+    btnNSEI = Button(opcoes, text="Não Sei", width="5", font=Options, command=lambda: next_word(palavras,logic,"N Sei", btnAmostar, lbtraducao, btnSEI, btnNSEI, principal, jan, lbpalavra))
 
     btnVoltar = Button(jan, text="Voltar para coleções", command=lambda :back(principal, jan), font=Options)
     btnVoltar.pack()
