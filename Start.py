@@ -3,7 +3,7 @@ from tkinter import messagebox
 from Logic import *
 from Views.Common import *
 from Views.Manage import *
-from Views.Practice import *
+from Views.Choose import *
 
 
 jan = Tk()
@@ -24,7 +24,7 @@ titulo.pack()
 f1 = Frame(jan, pady='50')
 f1.pack()
 
-btnPraticar = Button(f1, text="Praticar", font=Options, command=lambda: practice(jan,Logic))
+btnPraticar = Button(f1, text="Praticar", font=Options, command=lambda: choose(jan,Logic))
 btnPraticar.pack()
 
 btnGerir = Button(f1, text="Coleções",command=lambda :manage(jan, Logic),font=Options)

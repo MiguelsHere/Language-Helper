@@ -15,7 +15,7 @@ def try_create_collection(logic, tabela, name: str, language: str, category = ""
         else:
             messagebox.showerror("Erro", "Não foi possivel criar a coleção!")
 
-    refresh(tabela, logic)
+    refreshCollections(tabela, logic)
 
 def try_update_collection(logic, selected, tabela, name: str, language: str, category = ""):
     t = len(selected)
@@ -34,7 +34,7 @@ def try_update_collection(logic, selected, tabela, name: str, language: str, cat
                 else:
                     messagebox.showerror("Erro", "Não foi possivel atualizar a coleção!")
 
-    refresh(tabela, logic)
+    refreshCollections(tabela, logic)
 
 def confirm_delete(logic, tabela, selected):
     if len(selected) < 1:
@@ -44,7 +44,7 @@ def confirm_delete(logic, tabela, selected):
         if messagebox.askyesno("Confirma",f"Tem acerteza que deseja apagar {value[1]}?"):
             logic.delete_collection(int(value[0]))
 
-    refresh(tabela, logic)
+    refreshCollections(tabela, logic)
 
 def openVocab(jan,logic,tabela, selected):
     t = len(selected)
@@ -98,7 +98,7 @@ def manage(principal, logic):
     tabela.configure(yscrollcommand=scroll.set)
     scroll.grid(row=0, column=1, sticky="ns")
 
-    refresh(tabela, logic)
+    refreshCollections(tabela, logic)
 
     #info
 

@@ -4,6 +4,12 @@ from tkinter.ttk import Treeview
 from Views.Common.Fonts import *
 from Views.Common.CommonFunctions import *
 
+def import_csv(logic,tabela, collection_id:int):
+    with open("CSV/collection.csv", "r", encoding="utf-8") as f:
+        cont = f.read().split("\n")
+        
+    refreshWords(tabela, logic, collection_id)
+
 def try_insert_word(logic, tabela, word:str, translation:str, collection_id:int):
     if len(word) == 0 or len(translation) == 0:
         messagebox.showerror("Erro","Campos Palavra e/ou Tradução não podem estár vazios!")
@@ -13,8 +19,7 @@ def try_insert_word(logic, tabela, word:str, translation:str, collection_id:int)
         else:
             messagebox.showerror("Erro", "Não foi possivel inserir a palavra!")
 
-    refresh(tabela, logic, collection_id)
-
+    refreshWords(tabela, logic, collection_id)
 
 def try_update_word(logic, selected, tabela, word:str, translation:str, collection_id:int):
     t = len(selected)
@@ -33,8 +38,7 @@ def try_update_word(logic, selected, tabela, word:str, translation:str, collecti
                 else:
                     messagebox.showerror("Erro", "Não foi possivel atualizar a palavra!")
 
-    refresh(tabela,logic, collection_id)
-
+    refreshWords(tabela,logic, collection_id)
 
 def confirm_delete(logic, tabela, selected, collection_id):
     if len(selected) < 1:
@@ -44,7 +48,7 @@ def confirm_delete(logic, tabela, selected, collection_id):
         if messagebox.askyesno("Confirma",f"Tem acerteza que deseja apagar {value[1]}?"):
             logic.delete_word(int(value[0]))
 
-    refresh(tabela, logic, collection_id)
+    refreshWords(tabela, logic, collection_id)
 
 def vocab(principal, logic, collection_id:int, nome):
     
@@ -90,7 +94,7 @@ def vocab(principal, logic, collection_id:int, nome):
     tabela.configure(yscrollcommand=scroll.set)
     scroll.grid(row=0, column=1, sticky="ns")
 
-    refresh(tabela, logic, collection_id)
+    refreshWords(tabela, logic, collection_id)
 
     #info
 
@@ -116,6 +120,9 @@ def vocab(principal, logic, collection_id:int, nome):
     
     btnApagar = Button(inserir, text="Apagar", bg="red", command=lambda: confirm_delete(logic,tabela, tabela.selection(),collection_id), font=Options)
     btnApagar.grid(row=1, column=2)
+
+    btnImportar = Button(inserir, text="Importar", command=lambda: import_csv(logic,tabela,collection_id), font=Options)
+    btnImportar.grid(row=1, column=3)
 
     #opcoes
 
