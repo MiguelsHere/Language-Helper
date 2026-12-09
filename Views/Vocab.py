@@ -7,8 +7,9 @@ from Views.Common.CommonFunctions import *
 def import_csv(logic,tabela, collection_id:int):
     with open("CSV/collection.csv", "r", encoding="utf-8") as f:
         cont = f.read().split("\n")
-        
-    refreshWords(tabela, logic, collection_id)
+        for x in cont:
+            y = x.split(";")
+            try_insert_word(logic, tabela, y[0], y[1] , collection_id)
 
 def try_insert_word(logic, tabela, word:str, translation:str, collection_id:int):
     if len(word) == 0 or len(translation) == 0:
