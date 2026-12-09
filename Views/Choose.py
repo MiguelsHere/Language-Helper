@@ -55,7 +55,7 @@ def choose(principal, logic):
 
     #opcoes
 
-    btnPraticar = Button(opcoes, text="Praticar", font=Options)
+    btnPraticar = Button(opcoes, text="Praticar", font=Options, command=lambda: openPractice(jan,logic, tabela,tabela.selection()))
     btnPraticar.grid(row = 0, column= 0)
 
     btnVoltar = Button(opcoes, text="Voltar", command=lambda :back(principal, jan), font=Options)

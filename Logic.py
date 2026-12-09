@@ -108,7 +108,7 @@ class Logic:
             return False
         return True
 
-    def update_attempt(self, word_id:str, attempt:str):
+    def update_attempt(self, word_id:int, attempt:str):
         try:
             stmt = """UPDATE word SET last_try = %s
                     WHERE word_id = %s"""

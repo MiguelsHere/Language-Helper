@@ -1,15 +1,43 @@
 from tkinter import *
 from tkinter import messagebox
-from tkinter.ttk import Treeview
 from Views.Common.Fonts import *
 from Views.Common.CommonFunctions import *
 
 
-def getWords():
-    pass
+def getWords(principal, jan,logic, collection_id:int):
+    collection = logic.fetch_all_words(collection_id)
+    if collection:
+        return collection
+    else:
+        messagebox.showerror("Erro","Esta coleção não tem palavras!")
+        back(principal, jan)
+
+def next_word(word, logic,attempt:str, amostrar, traducao, sei, nsei):
+    global i
+    logic.update_attempt(word[0],attempt)
+    show(amostrar, traducao, sei, nsei, False)
+    i += 1
+    print(f"i = {i}")
+
+def show(amostrar, traducao, sei, nsei, show:bool):
+    if show:
+        amostrar.pack_forget()
+        traducao.pack()
+        sei.grid(row = 1, column=0)
+        nsei.grid(row = 1, column= 1)
+    else:
+        amostrar.pack()
+        traducao.pack_forget()
+        sei.grid_forget()
+        nsei.grid_forget()
+        print("UGA")
+
 
 def practice(principal, logic, collection_id:int, nome):
     
+    global i
+    i = 0
+
     principal.withdraw()
 
     jan = Toplevel()
@@ -20,19 +48,35 @@ def practice(principal, logic, collection_id:int, nome):
 
     titulo = Label(jan, text=f"Praticar ({nome})", font=Title, pady='10', width="100", bg="darkblue", fg="white")
     titulo.pack()
+
+    tentativa = Frame(jan, pady='15')
+    tentativa.pack()
     
     opcoes = Frame(jan, pady='15')
     opcoes.pack()
 
+    palavras = getWords(principal, jan, logic, collection_id)
+
+    palavra = palavras[i]
+    print(palavra)
+
+    #tentativa
+
+    lbpalavra=  Label(tentativa, text=palavra[1], font=Title)
+    lbpalavra.pack()
+
+    lbtraducao = Label(tentativa, text=palavra[2], font=User)
+
     #opcoes
 
-    btnSEI = Button(opcoes, text="Sei", width="5", font=Options)
-    btnSEI.grid(row = 1, column=1)
+    btnAmostar = Button(tentativa, text="Amostrar", font=Options, command=lambda: show(btnAmostar, lbtraducao, btnSEI, btnNSEI, True))
+    btnAmostar.pack()
 
-    btnNSEI = Button(opcoes, text="Não Sei", width="5", font=Options)
-    btnNSEI.grid(row = 1, column= 0)
+    btnSEI = Button(opcoes, text="Sei", width="5", font=Options, command=lambda: next_word(palavra,logic,"Sei", btnAmostar, lbtraducao, btnSEI, btnNSEI))
 
-    btnVoltar = Button(opcoes, text="Voltar", command=lambda :back(principal, jan), font=Options)
-    btnVoltar.grid(row = 1, column=2)
+    btnNSEI = Button(opcoes, text="Não Sei", width="5", font=Options, command=lambda: next_word(palavra,logic,"N Sei", btnAmostar, lbtraducao, btnSEI, btnNSEI))
+
+    btnVoltar = Button(jan, text="Voltar para coleções", command=lambda :back(principal, jan), font=Options)
+    btnVoltar.pack()
 
     jan.mainloop()
