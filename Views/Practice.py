@@ -24,7 +24,7 @@ def next_word(words, logic,attempt:str, amostrar, traducao, sei, nsei, principal
     if i >= len(words):
         messagebox.showinfo("Concluido","Esta coleção foi concluida!")
         back(principal, jan)
-        
+
     word = words[i]
 
     palavra.configure(text=word[1])
@@ -46,7 +46,7 @@ def show(amostrar, traducao, sei, nsei, show:bool):
         sei.grid_forget()
         nsei.grid_forget()
 
-def practice(principal, logic, collection_id:int, nome):
+def practice(principal, logic, collection_id:int, nome:str):
     
     global i
     i = 0
