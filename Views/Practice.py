@@ -30,9 +30,7 @@ def next_word(words, logic,attempt:str, amostrar, traducao, sei, nsei, principal
     palavra.configure(text=word[1])
     traducao.configure(text=word[2])
 
-    print(f"i = {i}")
-    
-    
+    print(f"i = {i}") 
 
 def show(amostrar, traducao, sei, nsei, show:bool):
     if show:
