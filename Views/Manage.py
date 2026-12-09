@@ -3,11 +3,7 @@ from tkinter import messagebox
 from tkinter.ttk import Treeview
 from Views.Common.Fonts import *
 from Views.Vocab import *
-
-
-def back(principal, jan):
-    principal.deiconify()
-    jan.destroy()
+from Views.Common.CommonFunctions import *
 
 def try_create_collection(logic, tabela, name: str, language: str, category = ""):
     if len(name) == 0 or len(language)== 0:
@@ -49,14 +45,6 @@ def confirm_delete(logic, tabela, selected):
             logic.delete_collection(int(value[0]))
 
     refresh(tabela, logic)
-
-def refresh(tabela, logic):
-    collections = logic.fetch_all_collections()
-    tabela.delete(*tabela.get_children())
-    if collections:
-
-        for i in range(len(collections)):
-            tabela.insert("", END, values=collections[i])
 
 def openVocab(jan,logic,tabela, selected):
     t = len(selected)

@@ -2,12 +2,7 @@ from tkinter import *
 from tkinter import messagebox
 from tkinter.ttk import Treeview
 from Views.Common.Fonts import *
-
-
-
-def back(principal, jan):
-    principal.deiconify()
-    jan.destroy()
+from Views.Common.CommonFunctions import *
 
 def try_insert_word(logic, tabela, word:str, translation:str, collection_id:int):
     if len(word) == 0 or len(translation) == 0:
@@ -20,13 +15,6 @@ def try_insert_word(logic, tabela, word:str, translation:str, collection_id:int)
 
     refresh(tabela, logic, collection_id)
 
-def refresh(tabela, logic, collection_id: int):
-    words = logic.fetch_all_words(collection_id)
-    tabela.delete(*tabela.get_children())
-    if words:
-
-        for i in range(len(words)):
-            tabela.insert("", END, values=words[i])
 
 def try_update_word(logic, selected, tabela, word:str, translation:str, collection_id:int):
     t = len(selected)
